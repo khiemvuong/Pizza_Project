@@ -1,0 +1,113 @@
+{
+  "version": "1.0.0",
+  "name": "server",
+  "dependencies": {
+    "bcrypt": {
+      "version": "5.1.1",
+      "resolved": "https://registry.npmjs.org/bcrypt/-/bcrypt-5.1.1.tgz",
+      "overridden": false,
+      "dependencies": {
+        "@mapbox/node-pre-gyp": {
+          "version": "1.0.11",
+          "resolved": "https://registry.npmjs.org/@mapbox/node-pre-gyp/-/node-pre-gyp-1.0.11.tgz",
+          "overridden": false,
+          "dependencies": {
+            "rimraf": {
+              "version": "3.0.2",
+              "resolved": "https://registry.npmjs.org/rimraf/-/rimraf-3.0.2.tgz",
+              "overridden": false
+            }
+          }
+        }
+      }
+    },
+    "eslint": {
+      "version": "8.57.1",
+      "resolved": "https://registry.npmjs.org/eslint/-/eslint-8.57.1.tgz",
+      "overridden": false,
+      "dependencies": {
+        "file-entry-cache": {
+          "version": "6.0.1",
+          "resolved": "https://registry.npmjs.org/file-entry-cache/-/file-entry-cache-6.0.1.tgz",
+          "overridden": false,
+          "dependencies": {
+            "flat-cache": {
+              "version": "3.2.0",
+              "resolved": "https://registry.npmjs.org/flat-cache/-/flat-cache-3.2.0.tgz",
+              "overridden": false,
+              "dependencies": {
+                "rimraf": {
+                  "version": "3.0.2",
+                  "resolved": "https://registry.npmjs.org/rimraf/-/rimraf-3.0.2.tgz",
+                  "overridden": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "prisma-dbml-generator": {
+      "version": "0.12.0",
+      "resolved": "https://registry.npmjs.org/prisma-dbml-generator/-/prisma-dbml-generator-0.12.0.tgz",
+      "overridden": false,
+      "dependencies": {
+        "@prisma/internals": {
+          "version": "5.0.0",
+          "resolved": "https://registry.npmjs.org/@prisma/internals/-/internals-5.0.0.tgz",
+          "overridden": false,
+          "dependencies": {
+            "@prisma/fetch-engine": {
+              "version": "5.0.0",
+              "resolved": "https://registry.npmjs.org/@prisma/fetch-engine/-/fetch-engine-5.0.0.tgz",
+              "overridden": false,
+              "dependencies": {
+                "rimraf": {
+                  "version": "3.0.2",
+                  "resolved": "https://registry.npmjs.org/rimraf/-/rimraf-3.0.2.tgz",
+                  "overridden": false
+                }
+              }
+            },
+            "tempy": {
+              "version": "1.0.1",
+              "resolved": "https://registry.npmjs.org/tempy/-/tempy-1.0.1.tgz",
+              "overridden": false,
+              "dependencies": {
+                "del": {
+                  "version": "6.1.1",
+                  "resolved": "https://registry.npmjs.org/del/-/del-6.1.1.tgz",
+                  "overridden": false,
+                  "dependencies": {
+                    "rimraf": {
+                      "version": "3.0.2",
+                      "resolved": "https://registry.npmjs.org/rimraf/-/rimraf-3.0.2.tgz",
+                      "overridden": false
+                    }
+                  }
+                }
+              }
+            },
+            "tmp": {
+              "version": "0.2.1",
+              "resolved": "https://registry.npmjs.org/tmp/-/tmp-0.2.1.tgz",
+              "overridden": false,
+              "dependencies": {
+                "rimraf": {
+                  "version": "3.0.2",
+                  "resolved": "https://registry.npmjs.org/rimraf/-/rimraf-3.0.2.tgz",
+                  "overridden": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "rimraf": {
+      "version": "5.0.10",
+      "resolved": "https://registry.npmjs.org/rimraf/-/rimraf-5.0.10.tgz",
+      "overridden": false
+    }
+  }
+}

@@ -1,0 +1,24 @@
+src/routes/account.route.ts(23,18): error TS2322: Type '(Document<unknown, {}, IAccount, {}, DefaultSchemaOptions> & IAccount & Required<{ _id: ObjectId; }> & { ...; } & { ...; })[]' is not assignable to type '{ email: string; _id: string; username: string; avatar: string | null; role: string; }[]'.
+  Type 'Document<unknown, {}, IAccount, {}, DefaultSchemaOptions> & IAccount & Required<{ _id: ObjectId; }> & { ...; } & { ...; }' is not assignable to type '{ email: string; _id: string; username: string; avatar: string | null; role: string; }'.
+    Types of property '_id' are incompatible.
+      Type 'ObjectId' is not assignable to type 'string'.
+src/routes/account.route.ts(31,18): error TS2322: Type 'Document<unknown, {}, IAccount, {}, DefaultSchemaOptions> & IAccount & Required<{ _id: ObjectId; }> & { ...; } & { ...; }' is not assignable to type '{ email: string; _id: string; username: string; avatar: string | null; role: string; }'.
+  Types of property '_id' are incompatible.
+    Type 'ObjectId' is not assignable to type 'string'.
+src/routes/account.route.ts(39,18): error TS2322: Type 'Document<unknown, {}, IAccount, {}, DefaultSchemaOptions> & IAccount & Required<{ _id: ObjectId; }> & { ...; } & { ...; }' is not assignable to type '{ email: string; _id: string; username: string; avatar: string | null; role: string; }'.
+  Types of property '_id' are incompatible.
+    Type 'ObjectId' is not assignable to type 'string'.
+src/routes/account.route.ts(47,18): error TS2322: Type 'Document<unknown, {}, IAccount, {}, DefaultSchemaOptions> & IAccount & Required<{ _id: ObjectId; }> & { ...; } & { ...; }' is not assignable to type '{ email: string; _id: string; username: string; avatar: string | null; role: string; }'.
+  Types of property '_id' are incompatible.
+    Type 'ObjectId' is not assignable to type 'string'.
+src/routes/account.route.ts(55,18): error TS2322: Type 'Document<unknown, {}, IAccount, {}, DefaultSchemaOptions> & IAccount & Required<{ _id: ObjectId; }> & { ...; } & { ...; }' is not assignable to type '{ email: string; _id: string; username: string; avatar: string | null; role: string; }'.
+  Types of property '_id' are incompatible.
+    Type 'ObjectId' is not assignable to type 'string'.
+src/routes/account.route.ts(62,18): error TS2322: Type 'Document<unknown, {}, IAccount, {}, DefaultSchemaOptions> & IAccount & Required<{ _id: ObjectId; }> & { ...; } & { ...; }' is not assignable to type '{ email: string; _id: string; username: string; avatar: string | null; role: string; }'.
+  Types of property '_id' are incompatible.
+    Type 'ObjectId' is not assignable to type 'string'.
+src/routes/account.route.ts(69,18): error TS2322: Type 'Document<unknown, {}, IAccount, {}, DefaultSchemaOptions> & IAccount & Required<{ _id: ObjectId; }> & { ...; } & { ...; }' is not assignable to type '{ email: string; _id: string; username: string; avatar: string | null; role: string; }'.
+  Types of property '_id' are incompatible.
+    Type 'ObjectId' is not assignable to type 'string'.
+src/routes/account.route.ts(76,18): error TS2322: Type '(Document<unknown, {}, IAccount, {}, DefaultSchemaOptions> & IAccount & Required<{ _id: ObjectId; }> & { ...; } & { ...; }) | null' is not assignable to type '{ email: string; _id: string; username: string; avatar: string | null; role: string; }'.
+  Type 'null' is not assignable to type '{ email: string; _id: string; username: string; avatar: string | null; role: string; }'.
