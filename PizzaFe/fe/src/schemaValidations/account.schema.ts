@@ -4,7 +4,7 @@ export const AccountSchema = z.object({
   _id: z.string(),
   username: z.string(),
   email: z.string(),
-  role: z.enum(['Admin', 'Employee', 'User']),
+  role: z.string(),
   avatar: z.string().nullable().optional()
 })
 

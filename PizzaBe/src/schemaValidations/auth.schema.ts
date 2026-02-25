@@ -8,7 +8,7 @@ export const LoginRes = z.object({
   data: z.object({
     accessToken: z.string(),
     refreshToken: z.string(),
-    account: z.object({ _id: z.string(), username: z.string(), email: z.string(), role: z.enum(RoleValues) })
+    account: z.any()
   }),
   message: z.string()
 })

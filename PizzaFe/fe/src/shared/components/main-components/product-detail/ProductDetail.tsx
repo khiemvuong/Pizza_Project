@@ -1,36 +1,26 @@
 'use client';
 
 import { useState } from 'react';
-import { motion } from 'framer-motion';
-import { ArrowLeft, ShoppingBag } from 'lucide-react';
+import Image from 'next/image';
+import { motion, AnimatePresence } from 'framer-motion';
+import { ArrowLeft, Check } from 'lucide-react';
 import Link from 'next/link';
-import toast from 'react-hot-toast';
-import { useCartStore } from '@/store/cartStore';
 import { DEFAULT_SIZES } from '@/types/product.types';
 import type { Product } from '@/types';
+import QuantityInput from '@/shared/components/ui/QuantityInput';
+import AddToCartButton from '@/shared/components/ui/AddToCartButton';
 
 interface ProductDetailProps {
   product: Product;
 }
 
 export default function ProductDetail({ product }: ProductDetailProps) {
-  const { addItem, toggleCart } = useCartStore();
   const [selectedSizeId, setSelectedSizeId] = useState('M');
+  const [quantity, setQuantity] = useState(1);
 
   const currentSize = DEFAULT_SIZES.find((s) => s.id === selectedSizeId)!;
-  const currentPrice = Math.round(product.price * currentSize.multiplier);
-
-  const handleAddToCart = () => {
-    addItem({
-      productId: product._id,
-      product_name: product.product_name,
-      price: currentPrice,
-      quantity: 1,
-      image: product.image ?? undefined,
-    });
-    toast.success(`${product.product_name} added to cart!`);
-    toggleCart();
-  };
+  const unitPrice = Math.round(product.price * currentSize.multiplier);
+  const currentPrice = unitPrice * quantity;
 
   return (
     <div className="min-h-screen bg-cream pt-32 pb-24">
@@ -51,12 +41,15 @@ export default function ProductDetail({ product }: ProductDetailProps) {
             transition={{ duration: 0.8 }}
             className="relative aspect-square rounded-full overflow-hidden shadow-2xl border border-charcoal/5"
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={product.image ?? ''}
-              alt={product.product_name}
-              className="w-full h-full object-cover"
-            />
+            {product.image && (
+              <Image
+                src={product.image}
+                alt={product.product_name}
+                fill
+                unoptimized
+                className="object-cover"
+              />
+            )}
           </motion.div>
 
           {/* Details */}
@@ -78,39 +71,81 @@ export default function ProductDetail({ product }: ProductDetailProps) {
             <div className="space-y-4">
               <p className="tech-label">Select Size</p>
               <div className="flex gap-4">
-                {DEFAULT_SIZES.map((size) => (
-                  <button
-                    key={size.id}
-                    onClick={() => setSelectedSizeId(size.id)}
-                    className={`flex flex-col items-center gap-1 w-20 py-3 rounded-2xl border-2 transition-all ${
-                      selectedSizeId === size.id
-                        ? 'border-charcoal bg-charcoal text-cream'
-                        : 'border-charcoal/10 hover:border-charcoal/40'
-                    }`}
-                  >
-                    <span className="font-sans font-semibold">{size.id}</span>
-                    <span className="text-xs opacity-70">{size.cm}</span>
-                  </button>
-                ))}
+                {DEFAULT_SIZES.map((size) => {
+                  const isSelected = selectedSizeId === size.id;
+                  return (
+                    <button
+                      key={size.id}
+                      onClick={() => setSelectedSizeId(size.id)}
+                      className={`relative flex flex-col items-center gap-1 w-24 py-3 rounded-2xl border-2 transition-all overflow-hidden ${
+                        isSelected
+                          ? 'border-transparent text-charcoal'
+                          : 'border-charcoal/10 hover:border-charcoal/40 bg-white text-charcoal'
+                      }`}
+                    >
+                      {/* Animated Active Border */}
+                      {isSelected && (
+                        <motion.div
+                          layoutId="activeSizePill"
+                          className="absolute inset-0 rounded-2xl border-2 border-charcoal bg-white/50"
+                          initial={false}
+                          transition={{ type: "spring", stiffness: 300, damping: 30 }}
+                        />
+                      )}
+                      
+                      {/* Floating Checkmark in Top Right */}
+                      <AnimatePresence>
+                        {isSelected && (
+                          <motion.div
+                            initial={{ scale: 0, opacity: 0, x: 10, y: -10 }}
+                            animate={{ scale: 1, opacity: 1, x: 0, y: 0 }}
+                            exit={{ scale: 0, opacity: 0, x: 10, y: -10 }}
+                            transition={{ type: "spring", stiffness: 400, damping: 20 }}
+                            className="absolute top-2 right-2 bg-charcoal text-cream rounded-full p-0.5"
+                          >
+                            <Check className="w-3 h-3" strokeWidth={3} />
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+
+                      {/* Content */}
+                      <span className="relative z-10 font-sans font-semibold text-lg flex items-center gap-1.5">
+                        {size.id}
+                      </span>
+                      <span className="relative z-10 text-xs text-charcoal/60 font-medium">
+                        {size.cm}
+                      </span>
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
             <div className="flex items-center justify-between pt-4 border-t border-charcoal/10">
               <div>
-                <p className="tech-label">Total Price</p>
-                <span className="font-serif text-4xl">
-                  {currentPrice.toLocaleString()}₫
-                </span>
+                <p className="tech-label mb-2">Total Price</p>
+                <div className="flex items-center gap-6">
+                  <span className="font-serif italic text-gold text-4xl tracking-wider">
+                    {currentPrice.toLocaleString()}₫
+                  </span>
+                  <QuantityInput 
+                    quantity={quantity} 
+                    onQuantityChange={setQuantity} 
+                    size="lg" 
+                  />
+                </div>
               </div>
-              <button
-                onClick={handleAddToCart}
-                className="flex items-center gap-3 bg-charcoal text-cream px-8 py-4 rounded-full hover:bg-gold transition-colors duration-300"
-              >
-                <ShoppingBag className="w-5 h-5" />
-                <span className="font-sans text-sm tracking-widest uppercase">
-                  Add to Cart
-                </span>
-              </button>
+              <AddToCartButton
+                productId={product._id}
+                productName={product.product_name}
+                price={unitPrice}
+                image={product.image ?? undefined}
+                sizeId={currentSize.id}
+                sizeLabel={currentSize.cm}
+                quantity={quantity}
+                variant="filled"
+                className="px-8 rounded-full h-14"
+              />
             </div>
           </motion.div>
         </div>

@@ -1,4 +1,0 @@
-STDOUT:
-MongoDB connected successfully
-STDERR:
-STATUS:1

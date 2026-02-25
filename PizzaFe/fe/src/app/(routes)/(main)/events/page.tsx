@@ -2,6 +2,8 @@
 
 import { motion } from 'framer-motion';
 import { Calendar, MapPin, Clock } from 'lucide-react';
+import PageHero from '@/shared/components/ui/PageHero';
+import Image from 'next/image';
 
 const EVENTS = [
     {
@@ -9,7 +11,7 @@ const EVENTS = [
         title: 'Pizza Making Workshop',
         date: 'March 15, 2026',
         time: '10:00 AM — 1:00 PM',
-        location: 'LayerZ Kitchen, District 1',
+        location: 'La Pizzaia Kitchen, District 1',
         description:
             "Learn the art of Neapolitan pizza from our head chef. You'll stretch dough, build your own pizza, and bake it in our 450°C wood-fired oven.",
         image: 'https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&q=80&w=800',
@@ -19,7 +21,7 @@ const EVENTS = [
         title: 'Wine & Pizza Pairing Night',
         date: 'March 28, 2026',
         time: '7:00 PM — 10:00 PM',
-        location: 'LayerZ Rooftop Terrace',
+        location: 'La Pizzaia Rooftop Terrace',
         description:
             'An evening of curated Italian wines paired with exclusive seasonal pizzas. Limited to 30 guests.',
         image: 'https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&q=80&w=800',
@@ -29,7 +31,7 @@ const EVENTS = [
         title: 'Truffle Season Launch',
         date: 'April 10, 2026',
         time: '6:00 PM — 9:00 PM',
-        location: 'LayerZ Kitchen, District 1',
+        location: 'La Pizzaia Kitchen, District 1',
         description:
             'Celebrate truffle season with a special 5-course tasting menu featuring black and white truffles flown in from Umbria.',
         image: 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&q=80&w=800',
@@ -38,15 +40,14 @@ const EVENTS = [
 
 export default function EventsPage() {
     return (
-        <div className="min-h-screen bg-cream pt-36 pb-24">
+        <div className="min-h-screen bg-cream">
+            <PageHero 
+                label="Upcoming Events"
+                title={<>Experiences <span className="cursive text-gold">Worth Savouring</span></>}
+                subtitle="Exclusive evenings where pizza meets art, culture, and community. Reserve your spot before we're full."
+            />
+
             <div className="max-w-5xl mx-auto px-6">
-                <div className="text-center mb-20 space-y-4">
-                    <p className="tech-label text-gold">Upcoming</p>
-                    <h1 className="text-5xl md:text-6xl font-serif">Events</h1>
-                    <p className="font-sans text-charcoal/60 max-w-xl mx-auto font-light">
-                        Join us for exclusive experiences where pizza meets art, culture, and community.
-                    </p>
-                </div>
 
                 <div className="space-y-16">
                     {EVENTS.map((event, idx) => (
@@ -58,12 +59,13 @@ export default function EventsPage() {
                             transition={{ delay: idx * 0.15 }}
                             className="grid grid-cols-1 md:grid-cols-2 gap-8 bg-white rounded-2xl border border-charcoal/5 shadow-sm overflow-hidden"
                         >
-                            <div className="aspect-video md:aspect-auto overflow-hidden">
-                                {/* eslint-disable-next-line @next/next/no-img-element */}
-                                <img
+                            <div className="relative w-full h-64 md:h-full min-h-[250px] overflow-hidden">
+                                <Image
                                     src={event.image}
                                     alt={event.title}
-                                    className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+                                    fill
+                                    unoptimized
+                                    className="object-cover hover:scale-105 transition-transform duration-700"
                                 />
                             </div>
                             <div className="p-8 flex flex-col justify-center space-y-5">

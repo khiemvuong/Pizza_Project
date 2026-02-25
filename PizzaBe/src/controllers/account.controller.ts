@@ -62,8 +62,8 @@ export const getEmployeeAccount = async (accountId: string) => {
   return account
 }
 
-export const getAccountList = async (accountId: string) => {
-  const accounts = await Account.find({ _id: { $ne: accountId } })
+export const getAccountList = async () => {
+  const accounts = await Account.find()
     .select('-password')
     .sort({ createdAt: -1 })
   return accounts

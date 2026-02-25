@@ -69,6 +69,8 @@ export interface CartItem {
   price: number;
   quantity: number;
   image?: string;
+  sizeId: string;       // e.g. 'S', 'M', 'L'
+  sizeLabel: string;    // e.g. '20cm'
 }
 
 export const DEFAULT_SIZES: Size[] = [

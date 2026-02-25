@@ -45,14 +45,13 @@ PizzaProject/
 │   └── package.json
 │
 ├── PizzaFe/                 # Frontend (Next.js)
-│   └── my-app/
+│   └── fe/
 │       ├── src/
-│       │   ├── app/         # Pages (App Router)
-│       │   ├── services/    # API service layer
-│       │   ├── store/       # Zustand state
-│       │   ├── types/       # TypeScript types
-│       │   └── ...
-│       └── package.json
+│       ├── app/         # Pages (App Router)
+│       ├── services/    # API service layer
+│       ├── store/       # Zustand state
+│       ├── types/       # TypeScript types
+│       └── ...
 │
 └── README.md                # File này
 ```
@@ -73,7 +72,7 @@ npm run dev
 ### 2. Frontend
 
 ```bash
-cd PizzaFe/my-app
+cd PizzaFe/fe
 npm install
 
 # Tạo file .env.local

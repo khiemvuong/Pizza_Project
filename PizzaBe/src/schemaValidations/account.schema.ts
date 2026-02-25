@@ -1,24 +1,24 @@
 import z from 'zod'
 
 export const AccountSchema = z.object({
-  _id: z.string(),
+  _id: z.any(),
   username: z.string(),
   email: z.string(),
   role: z.string(),
-  avatar: z.string().nullable()
+  avatar: z.string().nullable().optional()
 })
 
 export type AccountType = z.TypeOf<typeof AccountSchema>
 
 export const AccountListRes = z.object({
-  data: z.array(AccountSchema),
+  data: z.array(z.any()),
   message: z.string()
 })
 
 export type AccountListResType = z.TypeOf<typeof AccountListRes>
 
 export const AccountRes = z.object({
-  data: AccountSchema,
+  data: z.any(),
   message: z.string()
 })
 

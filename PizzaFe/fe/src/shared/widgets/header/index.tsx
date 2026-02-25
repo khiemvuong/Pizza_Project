@@ -1,20 +1,25 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { ShoppingBag, User, Menu, X, LogOut } from "lucide-react";
+import { ShoppingBag, Menu, X, LogOut, User, LayoutDashboard, ChevronDown } from "lucide-react";
 import { NAV_LINKS } from "@/configs/constants";
 import { useAuthStore } from "@/store/authStore";
 import { useCartStore } from "@/store/cartStore";
+import Logo from "@/shared/components/ui/Logo";
+import { useRouter } from "next/navigation";
 
 export default function Header() {
     const pathname = usePathname();
+    const router = useRouter();
     const { isAuthenticated, user, clearAuth } = useAuthStore();
     const { items, toggleCart } = useCartStore();
     const [scrolled, setScrolled] = useState(false);
     const [mobileOpen, setMobileOpen] = useState(false);
+    const [userMenuOpen, setUserMenuOpen] = useState(false);
+    const dropdownRef = useRef<HTMLDivElement>(null);
 
     const totalItems = items.reduce((sum, i) => sum + i.quantity, 0);
 
@@ -24,23 +29,39 @@ export default function Header() {
         return () => window.removeEventListener("scroll", handler);
     }, []);
 
+    // Close dropdown when clicking outside
+    useEffect(() => {
+        const handleClickOutside = (e: MouseEvent) => {
+            if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
+                setUserMenuOpen(false);
+            }
+        };
+        document.addEventListener("mousedown", handleClickOutside);
+        return () => document.removeEventListener("mousedown", handleClickOutside);
+    }, []);
+
     const closeMobile = () => setMobileOpen(false);
+
+    const handleLogout = () => {
+        clearAuth();
+        setUserMenuOpen(false);
+        router.push("/");
+    };
+
+    const isAuthPage = ['/login', '/signup', '/forgot-password'].includes(pathname);
+    const isSolid = isAuthPage || scrolled;
 
     return (
         <header
-            className={`fixed top-0 inset-x-0 z-50 transition-all duration-500 ${scrolled
-                    ? "bg-cream/90 backdrop-blur-md shadow-sm border-b border-charcoal/5"
+            className={`fixed top-0 inset-x-0 z-50 transition-all duration-500 ${
+                isSolid
+                    ? "bg-cream/95 backdrop-blur-xl shadow-[0_10px_40px_-10px_rgba(0,0,0,0.03)]"
                     : "bg-transparent"
                 }`}
         >
             <nav className="max-w-7xl mx-auto flex items-center justify-between px-6 py-4">
                 {/* Logo */}
-                <Link
-                    href="/"
-                    className="cursive text-3xl tracking-wider text-charcoal hover:text-gold transition-colors"
-                >
-                    LayerZ
-                </Link>
+                <Logo href="/" size="lg" />
 
                 {/* Desktop nav */}
                 <ul className="hidden md:flex items-center gap-10">
@@ -84,33 +105,70 @@ export default function Header() {
                         )}
                     </button>
 
-                    {/* Auth */}
+                    {/* Auth — Desktop */}
                     {isAuthenticated ? (
-                        <div className="hidden md:flex items-center gap-3">
-                            <Link
-                                href="/profile"
+                        <div className="hidden md:block relative" ref={dropdownRef}>
+                            <button
+                                onClick={() => setUserMenuOpen((p) => !p)}
                                 className="flex items-center gap-2 text-charcoal/70 hover:text-charcoal transition-colors"
                             >
                                 <User className="w-4 h-4" />
-                                <span className="font-sans text-xs tracking-widest uppercase">
-                                    {user?.username}
-                                </span>
-                            </Link>
-                            {user?.role === "Admin" && (
-                                <Link
-                                    href="/dashboard"
-                                    className="font-sans text-xs tracking-widest uppercase text-gold hover:text-charcoal transition-colors"
-                                >
-                                    Dashboard
-                                </Link>
-                            )}
-                            <button
-                                onClick={clearAuth}
-                                className="p-2 text-charcoal/40 hover:text-red-600 transition-colors"
-                                aria-label="Sign out"
-                            >
-                                <LogOut className="w-4 h-4" />
+                                <span className="font-sans text-xs tracking-widest uppercase">{user?.username}</span>
+                                <ChevronDown className={`w-3 h-3 transition-transform duration-200 ${userMenuOpen ? "rotate-180" : ""}`} />
                             </button>
+
+                            <AnimatePresence>
+                                {userMenuOpen && (
+                                    <motion.div
+                                        initial={{ opacity: 0, y: 10, scale: 0.95, filter: "blur(10px)" }}
+                                        animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
+                                        exit={{ opacity: 0, y: 10, scale: 0.95, filter: "blur(10px)" }}
+                                        transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                                        className="absolute right-0 top-[calc(100%+0.5rem)] w-64 bg-white/95 backdrop-blur-3xl border border-charcoal/5 rounded-[1.25rem] shadow-[0_20px_40px_-15px_rgba(0,0,0,0.05)] overflow-hidden p-1.5 ring-1 ring-charcoal/5"
+                                    >
+                                        {/* User Info Section */}
+                                        <div className="px-4 py-4 mb-1.5 bg-charcoal/2 rounded-xl border border-charcoal/3">
+                                            <p className="font-sans text-[10px] text-charcoal/40 tracking-[0.2em] font-semibold uppercase mb-1">Account</p>
+                                            <p className="font-serif text-charcoal leading-tight truncate">{user?.username || 'User'}</p>
+                                            <p className="font-sans text-xs text-charcoal/50 truncate mt-0.5">{user?.email}</p>
+                                        </div>
+
+                                        {/* Links Section */}
+                                        <div className="space-y-0.5">
+                                            <Link
+                                                href="/profile"
+                                                onClick={() => setUserMenuOpen(false)}
+                                                className="flex items-center gap-3 px-3.5 py-2.5 text-sm font-sans text-charcoal/70 hover:text-charcoal hover:bg-charcoal/4 rounded-lg transition-all duration-200 group"
+                                            >
+                                                <User className="w-[18px] h-[18px] text-charcoal/40 group-hover:text-charcoal/80 transition-colors" />
+                                                <span className="font-medium">Profile Settings</span>
+                                            </Link>
+
+                                            {user?.role !== "Customer" && (
+                                                <Link
+                                                    href="/dashboard"
+                                                    onClick={() => setUserMenuOpen(false)}
+                                                    className="flex items-center gap-3 px-3.5 py-2.5 text-sm font-sans text-charcoal hover:bg-gold/5 rounded-lg transition-all duration-200 group"
+                                                >
+                                                    <LayoutDashboard className="w-[18px] h-[18px] text-gold/70 group-hover:text-gold transition-colors" />
+                                                    <span className="font-medium text-gold">Admin Dashboard</span>
+                                                </Link>
+                                            )}
+                                        </div>
+
+                                        <div className="h-px bg-charcoal/5 my-1.5 mx-2" />
+
+                                        {/* Logout Section */}
+                                        <button
+                                            onClick={handleLogout}
+                                            className="flex items-center gap-3 w-full px-3.5 py-2.5 text-sm font-sans text-red-600/80 hover:text-red-500 hover:bg-red-50/80 rounded-lg transition-all duration-200 group"
+                                        >
+                                            <LogOut className="w-[18px] h-[18px] opacity-70 group-hover:opacity-100 transition-opacity" />
+                                            <span className="font-medium">Sign Out</span>
+                                        </button>
+                                    </motion.div>
+                                )}
+                            </AnimatePresence>
                         </div>
                     ) : (
                         <Link
@@ -127,11 +185,7 @@ export default function Header() {
                         className="md:hidden p-2 text-charcoal"
                         aria-label="Toggle menu"
                     >
-                        {mobileOpen ? (
-                            <X className="w-5 h-5" />
-                        ) : (
-                            <Menu className="w-5 h-5" />
-                        )}
+                        {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
                     </button>
                 </div>
             </nav>
@@ -177,7 +231,7 @@ export default function Header() {
                                         </Link>
                                     )}
                                     <button
-                                        onClick={clearAuth}
+                                        onClick={handleLogout}
                                         className="text-sm font-sans tracking-widest uppercase text-red-500"
                                     >
                                         Sign Out

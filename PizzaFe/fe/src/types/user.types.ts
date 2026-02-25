@@ -1,5 +1,4 @@
-// Roles matching BE: Admin, Employee, User
-export type UserRole = 'Admin' | 'Employee' | 'User';
+export type UserRole = string;
 
 export interface User {
   _id: string;

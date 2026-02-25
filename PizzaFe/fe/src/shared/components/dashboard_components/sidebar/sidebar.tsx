@@ -11,6 +11,8 @@ import {
     Users,
     ChevronLeft,
     LogOut,
+    ExternalLink,
+    Tag,
 } from "lucide-react";
 import { useSidebar } from "@/hooks/useSidebar";
 import { useAuthStore } from "@/store/authStore";
@@ -21,6 +23,7 @@ const NAV_ITEMS = [
     { label: "Orders", href: "/dashboard/orders", icon: ShoppingCart },
     { label: "Products", href: "/dashboard/all-products", icon: Package },
     { label: "Categories", href: "/dashboard/categories", icon: FolderOpen },
+    { label: "Vouchers", href: "/dashboard/vouchers", icon: Tag },
     { label: "Users", href: "/dashboard/users", icon: Users },
 ];
 
@@ -49,9 +52,10 @@ export default function Sidebar() {
                             initial={{ opacity: 0 }}
                             animate={{ opacity: 1 }}
                             exit={{ opacity: 0 }}
-                            className="cursive text-2xl text-gold tracking-wider whitespace-nowrap"
+                            className="inline-flex flex-col leading-none whitespace-nowrap"
                         >
-                            LayerZ
+                            <span className="cursive text-2xl text-gold tracking-wider">La Pizzaia</span>
+                            <span className="text-[8px] uppercase tracking-[0.5em] text-gold/40 font-sans font-medium mt-0.5">Pizzeria</span>
                         </motion.span>
                     )}
                 </AnimatePresence>
@@ -101,6 +105,28 @@ export default function Sidebar() {
                     );
                 })}
             </nav>
+
+            {/* Back to Site */}
+            <div className="px-3 pb-2">
+                <Link
+                    href="/"
+                    className="flex items-center gap-3 px-3 py-3 rounded-xl text-cream/40 hover:text-gold hover:bg-gold/5 transition-all duration-200"
+                >
+                    <ExternalLink className="w-5 h-5 shrink-0" />
+                    <AnimatePresence>
+                        {isOpen && (
+                            <motion.span
+                                initial={{ opacity: 0 }}
+                                animate={{ opacity: 1 }}
+                                exit={{ opacity: 0 }}
+                                className="font-sans text-sm tracking-wide whitespace-nowrap"
+                            >
+                                Back to Site
+                            </motion.span>
+                        )}
+                    </AnimatePresence>
+                </Link>
+            </div>
 
             {/* User + Logout */}
             <div className="p-4 border-t border-cream/10 space-y-3">

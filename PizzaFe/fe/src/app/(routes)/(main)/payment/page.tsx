@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { MapPin, CreditCard, Wallet, ArrowRight } from 'lucide-react';
 import { useCartStore } from '@/store/cartStore';
+import Image from 'next/image';
 import Link from 'next/link';
 import toast from 'react-hot-toast';
 import { useRouter } from 'next/navigation';
@@ -108,12 +109,21 @@ export default function PaymentPage() {
               <h2 className="font-serif text-xl">Order Summary</h2>
               <div className="space-y-4 divide-y divide-charcoal/5">
                 {items.map((item) => (
-                  <div key={item.productId} className="flex gap-3 pt-4 first:pt-0">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={item.image} alt={item.product_name} className="w-14 h-14 rounded-xl object-cover shrink-0" />
+                  <div key={`${item.productId}__${item.sizeId}`} className="flex gap-3 pt-4 first:pt-0">
+                    <div className="relative w-14 h-14 rounded-xl overflow-hidden shrink-0">
+                      {item.image && (
+                        <Image 
+                          src={item.image} 
+                          alt={item.product_name} 
+                          fill 
+                          unoptimized 
+                          className="object-cover" 
+                        />
+                      )}
+                    </div>
                     <div className="flex-1 min-w-0">
                       <p className="font-serif text-base leading-tight truncate">{item.product_name}</p>
-                      <p className="text-xs text-charcoal/50 font-sans">× {item.quantity}</p>
+                      <p className="text-xs text-charcoal/50 font-sans mt-0.5">{item.sizeLabel} × {item.quantity}</p>
                     </div>
                     <span className="font-sans text-sm font-medium shrink-0">{(item.price * item.quantity).toLocaleString()}₫</span>
                   </div>

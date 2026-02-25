@@ -31,7 +31,7 @@ export default function DashboardPage() {
     <div className="space-y-8">
       <div>
         <p className="tech-label text-gold">Overview</p>
-        <h1 className="font-serif text-3xl mt-1">Dashboard</h1>
+        <h1 className="font-serif text-2xl md:text-3xl mt-1">Dashboard</h1>
       </div>
 
       {/* Stats */}
@@ -88,7 +88,7 @@ export default function DashboardPage() {
                     <td className="p-4 font-medium">{order._id.slice(-8).toUpperCase()}</td>
                     <td className="p-4 text-charcoal/60">{order.delivery_type}</td>
                     <td className="p-4 text-charcoal/60 truncate max-w-xs">{order.items.length} item(s)</td>
-                    <td className="p-4 font-medium">{order.finalPrice.toLocaleString()}₫</td>
+                    <td className="p-4 font-serif italic text-gold">{order.finalPrice.toLocaleString()}₫</td>
                     <td className="p-4">
                       <span className={`px-3 py-1 rounded-full text-xs font-medium ${STATUS_STYLES[order.status] ?? ''}`}>
                         {order.status}

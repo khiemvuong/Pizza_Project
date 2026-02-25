@@ -2,11 +2,10 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { motion } from 'framer-motion';
-import { ShoppingBag } from 'lucide-react';
-import { useCartStore } from '@/store/cartStore';
 import { DEFAULT_SIZES } from '@/types/product.types';
-import toast from 'react-hot-toast';
+import AddToCartButton from '@/shared/components/ui/AddToCartButton';
 
 interface ProductCardProps {
   id: string;
@@ -26,21 +25,9 @@ export default function ProductCard({
   index = 0,
 }: ProductCardProps) {
   const [selectedSizeId, setSelectedSizeId] = useState('M');
-  const { addItem } = useCartStore();
 
   const currentSize = DEFAULT_SIZES.find((s) => s.id === selectedSizeId)!;
   const currentPrice = Math.round(price * currentSize.multiplier);
-
-  const handleAddToCart = () => {
-    addItem({
-      productId: id,
-      product_name: name,
-      price: currentPrice,
-      quantity: 1,
-      image,
-    });
-    toast.success(`${name} added to cart!`);
-  };
 
   return (
     <motion.div
@@ -52,12 +39,15 @@ export default function ProductCard({
     >
       {/* Image */}
       <Link href={`/product/${id}`} className="block relative aspect-square overflow-hidden rounded-full mb-8 border border-charcoal/5 shadow-xl">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={image}
-          alt={name}
-          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-        />
+        {image && (
+          <Image
+            src={image}
+            alt={name}
+            fill
+            unoptimized
+            className="object-cover group-hover:scale-105 transition-transform duration-700"
+          />
+        )}
         <div className="absolute inset-0 bg-dark/0 group-hover:bg-dark/10 transition-colors duration-500" />
       </Link>
 
@@ -67,7 +57,7 @@ export default function ProductCard({
           <Link href={`/product/${id}`}>
             <h3 className="font-serif text-2xl pr-4 hover:text-gold transition-colors">{name}</h3>
           </Link>
-          <span className="font-sans font-medium text-lg shrink-0">{currentPrice.toLocaleString()}₫</span>
+          <span className="font-serif italic text-gold text-xl tracking-wider shrink-0">{currentPrice.toLocaleString()}₫</span>
         </div>
         <p className="font-sans text-sm text-charcoal/60 font-light mb-6 flex-1">{description}</p>
 
@@ -91,13 +81,15 @@ export default function ProductCard({
             </div>
             <span className="tech-label text-charcoal/50">{currentSize.cm}</span>
           </div>
-          <button
-            onClick={handleAddToCart}
-            className="w-full flex items-center justify-center gap-2 bg-white border border-charcoal/20 text-charcoal py-4 rounded-xl hover:bg-gold hover:text-white hover:border-gold transition-all duration-300"
-          >
-            <ShoppingBag className="w-4 h-4" />
-            <span className="font-sans text-sm tracking-widest uppercase">Add to Order</span>
-          </button>
+          <AddToCartButton
+            productId={id}
+            productName={name}
+            price={currentPrice}
+            image={image}
+            sizeId={currentSize.id}
+            sizeLabel={currentSize.cm}
+            className="w-full"
+          />
         </div>
       </div>
     </motion.div>

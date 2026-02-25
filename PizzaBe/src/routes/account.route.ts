@@ -19,7 +19,7 @@ export default async function accountRoutes(fastify: FastifyInstance, options: F
     schema: { response: { 200: AccountListRes } },
     preValidation: fastify.auth([requireAdminHook])
   }, async (request, reply) => {
-    const accounts = await getAccountList(request.decodedAccessToken?.userId as string)
+    const accounts = await getAccountList()
     reply.send({ data: accounts as any, message: 'Lấy danh sách tài khoản thành công' })
   })
 

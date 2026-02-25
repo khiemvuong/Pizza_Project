@@ -1,4 +1,5 @@
 import { API_BASE_URL } from '@/configs/constants';
+import { useAuthStore } from '@/store/authStore';
 
 type CustomOptions = RequestInit & {
   baseUrl?: string;
@@ -13,6 +14,12 @@ const request = async <Response>(
 
   const baseHeaders: Record<string, string> =
     body instanceof FormData ? {} : { 'Content-Type': 'application/json' };
+
+  // Auto-attach access token from auth store
+  const accessToken = useAuthStore.getState().accessToken;
+  if (accessToken) {
+    baseHeaders['Authorization'] = `Bearer ${accessToken}`;
+  }
 
   const baseUrl = options?.baseUrl ?? API_BASE_URL;
 

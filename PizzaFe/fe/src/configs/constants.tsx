@@ -2,7 +2,7 @@ import { NavLink } from '@/types';
 
 export const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000';
 
-export const SITE_NAME = 'LayerZ Pizza';
+export const SITE_NAME = 'La Pizzaia';
 export const SITE_DESCRIPTION = 'Elevating the art of pizza making. Handcrafted with passion, baked to perfection.';
 
 export const NAV_LINKS: NavLink[] = [

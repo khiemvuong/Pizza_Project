@@ -5,19 +5,32 @@ import Link from 'next/link';
 interface LogoProps {
   className?: string;
   href?: string;
-  size?: 'sm' | 'md' | 'lg';
+  size?: 'sm' | 'md' | 'lg' | 'xl';
+  variant?: 'dark' | 'light' | 'gold';
 }
 
 const sizeMap = {
-  sm: 'text-2xl',
-  md: 'text-3xl',
-  lg: 'text-4xl',
+  sm: 'text-xl',
+  md: 'text-2xl',
+  lg: 'text-3xl',
+  xl: 'text-4xl',
 };
 
-export default function Logo({ className = '', href = '/', size = 'md' }: LogoProps) {
+const variantMap = {
+  dark: 'text-charcoal',
+  light: 'text-cream',
+  gold: 'text-gold',
+};
+
+export default function Logo({ className = '', href = '/', size = 'md', variant = 'dark' }: LogoProps) {
   const content = (
-    <span className={`font-serif italic tracking-widest text-charcoal ${sizeMap[size]} ${className}`}>
-      La Pizzaia
+    <span className={`inline-flex flex-col items-center leading-none group ${className}`}>
+      <span className={`cursive ${sizeMap[size]} ${variantMap[variant]} tracking-wider transition-colors duration-300 group-hover:text-gold`}>
+        La Pizzaia
+      </span>
+      <span className="block text-[8px] uppercase tracking-[0.5em] text-gold/60 font-sans font-medium mt-0.5">
+        Pizzeria
+      </span>
     </span>
   );
   if (!href) return content;

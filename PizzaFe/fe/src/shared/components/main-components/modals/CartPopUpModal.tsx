@@ -1,9 +1,11 @@
 'use client';
 
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Plus, Minus, ShoppingBag } from 'lucide-react';
+import { X, ShoppingBag, Trash2 } from 'lucide-react';
 import { useCartStore } from '@/store/cartStore';
 import Link from 'next/link';
+import QuantityInput from '@/shared/components/ui/QuantityInput';
+import Image from 'next/image';
 
 export default function CartPopUpModal() {
   const { items, isOpen, toggleCart, updateQuantity, removeItem } = useCartStore();
@@ -56,38 +58,43 @@ export default function CartPopUpModal() {
                 </div>
               ) : (
                 items.map((item) => (
-                  <div key={item.productId} className="flex gap-4">
+                  <div key={`${item.productId}__${item.sizeId}`} className="flex gap-4">
                     <div className="w-24 h-24 bg-charcoal/5 rounded-xl overflow-hidden shrink-0">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={item.image} alt={item.product_name} className="w-full h-full object-cover" />
+                      <div className="relative w-full h-full">
+                        {item.image && (
+                          <Image 
+                            src={item.image} 
+                            alt={item.product_name} 
+                            fill 
+                            unoptimized 
+                            className="object-cover" 
+                          />
+                        )}
+                      </div>
                     </div>
                     <div className="flex-1 flex flex-col justify-between py-1">
                       <div>
                         <h3 className="font-serif text-lg leading-tight">{item.product_name}</h3>
+                        <p className="tech-label text-gold mt-0.5">{item.sizeId} — {item.sizeLabel}</p>
                       </div>
-                      <div className="flex items-center justify-between mt-4">
-                        <div className="flex items-center gap-2 bg-white border border-charcoal/10 rounded-full px-3 py-1">
+                      <div className="flex items-center justify-between mt-3">
+                        <QuantityInput
+                          quantity={item.quantity}
+                          onQuantityChange={(newQ) => updateQuantity(item.productId, item.sizeId, newQ)}
+                          size="md"
+                        />
+                        <div className="flex items-center gap-4">
+                          <span className="font-serif font-medium">
+                            {(item.price * item.quantity).toLocaleString()}₫
+                          </span>
                           <button
-                            onClick={() =>
-                              item.quantity === 1
-                                ? removeItem(item.productId)
-                                : updateQuantity(item.productId, item.quantity - 1)
-                            }
-                            className="hover:text-gold transition-colors"
+                            onClick={() => removeItem(item.productId, item.sizeId)}
+                            className="p-2 text-charcoal/40 hover:text-red-500 hover:bg-red-50 rounded-full transition-colors"
+                            aria-label="Remove item"
                           >
-                            <Minus className="w-3 h-3" />
-                          </button>
-                          <span className="text-sm font-medium w-5 text-center">{item.quantity}</span>
-                          <button
-                            onClick={() => updateQuantity(item.productId, item.quantity + 1)}
-                            className="hover:text-gold transition-colors"
-                          >
-                            <Plus className="w-3 h-3" />
+                            <Trash2 className="w-4 h-4" />
                           </button>
                         </div>
-                        <span className="font-serif font-medium">
-                          {(item.price * item.quantity).toLocaleString()}₫
-                        </span>
                       </div>
                     </div>
                   </div>
@@ -97,11 +104,14 @@ export default function CartPopUpModal() {
 
             {/* Footer */}
             {items.length > 0 && (
-              <div className="p-6 bg-white border-t border-charcoal/10 space-y-4">
-                <div className="flex justify-between items-center text-sm font-sans tracking-widest uppercase text-charcoal/60">
-                  <span>Subtotal</span>
-                  <span className="text-charcoal font-medium">{total.toLocaleString()}₫</span>
+              <div className="p-6 bg-white border-t border-charcoal/10 space-y-5">
+                {/* Subtotal */}
+                <div className="flex justify-between items-center">
+                  <span className="font-sans text-xs tracking-widest uppercase text-charcoal/50">Subtotal</span>
+                  <span className="font-serif italic text-gold text-xl tracking-wider">{total.toLocaleString()}₫</span>
                 </div>
+
+                {/* Checkout Button */}
                 <Link
                   href="/payment"
                   onClick={toggleCart}
@@ -109,19 +119,23 @@ export default function CartPopUpModal() {
                 >
                   Checkout — {total.toLocaleString()}₫
                 </Link>
-                <div className="flex justify-center gap-4 pt-2">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src="https://upload.wikimedia.org/wikipedia/commons/f/fe/MoMo_Logo.png"
-                    alt="Momo"
-                    className="h-6 opacity-40 hover:opacity-80 transition-opacity grayscale hover:grayscale-0"
-                  />
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src="https://vnpay.vn/s1/statics.vnpay.vn/2023/9/06ncktiwd6dc1694418189687.png"
-                    alt="VNPay"
-                    className="h-6 opacity-40 hover:opacity-80 transition-opacity grayscale hover:grayscale-0"
-                  />
+
+                {/* Payment Methods */}
+                <div className="space-y-2 pt-1">
+                  <p className="text-center text-[10px] uppercase tracking-[0.3em] text-charcoal/30 font-sans">
+                    We accept
+                  </p>
+                  <div className="flex justify-center gap-3">
+                    <span className="px-4 py-1.5 rounded-full border border-charcoal/10 text-[11px] font-sans font-medium text-charcoal/60 tracking-wider uppercase hover:border-gold/40 hover:text-gold transition-colors">
+                      COD
+                    </span>
+                    <span className="px-4 py-1.5 rounded-full border border-charcoal/10 text-[11px] font-sans font-medium text-charcoal/60 tracking-wider uppercase hover:border-gold/40 hover:text-gold transition-colors">
+                      VNPay
+                    </span>
+                    <span className="px-4 py-1.5 rounded-full border border-charcoal/10 text-[11px] font-sans font-medium text-charcoal/60 tracking-wider uppercase hover:border-gold/40 hover:text-gold transition-colors">
+                      MoMo
+                    </span>
+                  </div>
                 </div>
               </div>
             )}

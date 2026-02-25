@@ -6,6 +6,7 @@ import { User, Mail, Lock, Camera } from "lucide-react";
 import { useAuthStore } from "@/store/authStore";
 import { accountService } from "@/services/userService";
 import toast from "react-hot-toast";
+import Image from "next/image";
 
 export default function ProfilePage() {
     const { user, setAuth, accessToken, refreshToken } = useAuthStore();
@@ -88,11 +89,12 @@ export default function ProfilePage() {
                 >
                     <div className="w-20 h-20 rounded-full bg-charcoal/10 flex items-center justify-center relative group">
                         {user.avatar ? (
-                            // eslint-disable-next-line @next/next/no-img-element
-                            <img
+                            <Image
                                 src={user.avatar}
                                 alt={user.username}
-                                className="w-full h-full rounded-full object-cover"
+                                fill
+                                unoptimized
+                                className="object-cover rounded-full"
                             />
                         ) : (
                             <User className="w-8 h-8 text-charcoal/40" />
